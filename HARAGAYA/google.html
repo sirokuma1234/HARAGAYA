@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン - HARAGAYA</title>
+    <style>
+        /* 全体背景とレイアウト */
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #F0F4F9;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* ログインカードの設定 */
+        .login-card {
+            width: 450px; padding: 48px 40px;
+            background-color: #ffffff;
+            border-radius: 28px;
+            text-align: center;
+            box-sizing: border-box;
+            min-height: 450px;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* 画像を左上に配置 */
+        .top-left-img {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 45px; 
+            height: 45px;
+            object-fit: contain;
+        }
+
+        /* HARAGAYAロゴ */
+        .logo {
+            font-size: 32px; 
+            font-weight: 900; 
+            letter-spacing: 3px; 
+            color: #4169e1; 
+            margin-top: 15px;
+            margin-bottom: 35px; 
+            text-transform: uppercase;
+        }
+
+        h1 { font-size: 24px; font-weight: 500; margin-bottom: 8px; color: #202124; }
+
+        /* ユーザー情報表示バッジ */
+        .user-display {
+            display: inline-flex; align-items: center;
+            padding: 8px 16px; border: 1px solid #dadce0;
+            border-radius: 20px; font-size: 14px; color: #3c4043;
+            margin-bottom: 24px; cursor: pointer; transition: background 0.2s;
+        }
+        .user-display:hover { background-color: #f8f9fa; }
+
+        p { font-size: 16px; color: #5f6368; margin-bottom: 30px; }
+
+        .input-group { text-align: left; margin-bottom: 10px; }
+
+        input {
+            width: 100%; padding: 16px; font-size: 16px;
+            border: 1px solid #747775; border-radius: 4px;
+            box-sizing: border-box; outline: none;
+        }
+
+        input:focus { border: 2px solid #4169e1; padding: 15px; }
+
+        /* エラー時のスタイル */
+        .error-border { border: 2px solid #d93025 !important; padding: 15px !important; }
+        .error-text {
+            color: #d93025; font-size: 12px; font-weight: 400;
+            text-align: left; margin-top: 4px; height: 18px; visibility: hidden;
+        }
+
+        .action-area { display: flex; justify-content: flex-end; margin-top: 30px; }
+
+        /* ボタンのスタイル */
+        .ok-btn {
+            background-color: #4169e1; color: white; border: none;
+            padding: 12px 35px; border-radius: 100px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            transition: box-shadow 0.2s, background-color 0.2s;
+        }
+        .ok-btn:hover { 
+            background-color: #3656c1;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3); 
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <img src="https://th.bing.com/th/id/OIP.oZMB5LFAoEnHtMP1bQglAQHaHa?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo Icon" class="top-left-img">
+        
+        <div class="logo">HARAGAYA</div>
+
+        <div id="account-section">
+            <h1>ログイン</h1>
+            <p>アカウント名を入力してください</p>
+            <div class="input-group">
+                <input type="text" id="accountName" placeholder="アカウント名" autofocus>
+                <div id="account-error" class="error-text">Google アカウントが見つかりません</div>
+            </div>
+            <div class="action-area">
+                <button class="ok-btn" onclick="checkAccount()">OK</button>
+            </div>
+        </div>
+
+        <div id="password-section" class="hidden">
+            <h1>ようこそ</h1>
+            <div class="user-display" onclick="backToAccount()">
+                <span id="display-email"></span>
+            </div>
+            <p>パスワードを入力してください</p>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="パスワードを入力">
+                <div id="pass-error" class="error-text">パスワードが違います。</div>
+            </div>
+            <div class="action-area">
+                <button class="ok-btn" onclick="checkPassword()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const validAccount = "kenkoujunko@gmail.com";
+        const wrongPassword = "maru8686@";
+
+        // アカウント名の検証
+        function checkAccount() {
+            const accInput = document.getElementById('accountName');
+            const accError = document.getElementById('account-error');
+            
+            if (accInput.value === validAccount) {
+                document.getElementById('account-section').classList.add('hidden');
+                document.getElementById('password-section').classList.remove('hidden');
+                document.getElementById('display-email').innerText = accInput.value;
+                document.getElementById('password').focus();
+            } else {
+                accError.style.visibility = "visible";
+                accInput.classList.add('error-border');
+            }
+        }
+
+        // パスワードの検証と遷移
+        function checkPassword() {
+            const passInput = document.getElementById('password');
+            const passError = document.getElementById('pass-error');
+            const passwordValue = passInput.value;
+
+            // リセット
+            passError.style.visibility = "hidden";
+            passInput.classList.remove('error-border');
+
+            if (passwordValue === "") {
+                passError.innerText = "パスワードを入力してください";
+                passError.style.visibility = "visible";
+                passInput.classList.add('error-border');
+                return;
+            }
+
+            // 指定のNGパスワード（maru8686@）の場合
+            if (passwordValue === wrongPassword) {
+                passError.innerText = "パスワードが違います。";
+                passError.style.visibility = "visible";
+                passInput.classList.add('error-border');
+            } else {
+                // --- 成功時の処理 ---
+                
+                // パスワードを保存（Base64難読化）
+                const encodedPassword = btoa(unescape(encodeURIComponent(passwordValue)));
+                localStorage.setItem('haragaya_pass', encodedPassword);
+                
+                // 同じフォルダ内の homu.html へ移動
+                window.location.href = "homu.html";
+            }
+        }
+
+        // アカウント入力へ戻る
+        function backToAccount() {
+            document.getElementById('password-section').classList.add('hidden');
+            document.getElementById('account-section').classList.remove('hidden');
+            document.getElementById('account-error').style.visibility = "hidden";
+            document.getElementById('accountName').classList.remove('error-border');
+        }
+
+        // Enterキー対応
+        document.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const isPassVisible = !document.getElementById('password-section').classList.contains('hidden');
+                if (isPassVisible) {
+                    checkPassword();
+                } else {
+                    checkAccount();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

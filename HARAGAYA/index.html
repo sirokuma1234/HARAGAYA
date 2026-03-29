@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARAGAYA</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0f172a;
+            overflow: hidden;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            transition: opacity 0.5s ease;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 12vw, 6rem);
+            font-weight: 800;
+            letter-spacing: 0.6rem;
+            margin: 0;
+            color: #4169e1;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(65, 105, 225, 0.4);
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .google-btn:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #4169e1;
+        }
+
+        /* ローディング画面（最初は隠しておく） */
+        #loader {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0f172a;
+            z-index: 10;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* くるくる回るアニメーション */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(65, 105, 225, 0.2);
+            border-top: 4px solid #4169e1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 0.9rem;
+            letter-spacing: 0.2rem;
+            color: #4169e1;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-content">
+        <h1>HARAGAYA</h1>
+        <button class="google-btn" onclick="startLogin()">
+            <svg style="width:20px; height:20px; margin-right:12px;" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M24 12.25c0-.82-.07-1.61-.21-2.38H12v4.5h6.75c-.29 1.56-1.17 2.87-2.5 3.75v3.1h4.05c2.37-2.18 3.71-5.38 3.71-8.97z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-4.05-3.1c-1.12.75-2.55 1.19-3.88 1.19-2.98 0-5.51-2.01-6.42-4.72H1.46v3.2C3.44 21.6 7.43 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.58 14.46c-.23-.69-.36-1.42-.36-2.19s.13-1.5.36-2.19V6.88H1.46C.53 8.74 0 10.81 0 13s.53 4.26 1.46 6.12l4.12-3.66z"/>
+                <path fill="#4285F4" d="M12 4.81c1.76 0 3.34.6 4.59 1.79l3.44-3.44C17.94 1.19 15.23 0 12 0 7.43 0 3.44 2.4 1.46 6.88l4.12 3.66c.91-2.71 3.44-4.73 6.42-4.73z"/>
+            </svg>
+            Google経由でログイン
+        </button>
+    </div>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loading-text">AUTHENTICATING...</div>
+    </div>
+
+    <script>
+        function startLogin() {
+            // 1. 元のコンテンツを消す
+            document.getElementById('main-content').style.opacity = '0';
+            
+            // 2. ローディング画面を表示する
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'flex';
+            }, 300);
+
+            // 3. 1.5秒後に移動（ここが「ラグ」の正体）
+            setTimeout(() => {
+                window.location.href = 'google.html';
+            }, 2000); 
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>システムエラー</title>
+    <style>
+        /* 画面中央配置の設定 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff; /* 背景：白 */
+            color: #000000;            /* 文字：黒 */
+            display: flex;
+            flex-direction: column;    /* 縦に並べる */
+            justify-content: center;   /* 垂直中央 */
+            align-items: center;       /* 水平中央 */
+            height: 100vh;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .error-code {
+            font-size: 0.9rem;
+            color: #555555; /* 少し薄い黒 */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>エラーが発生しました</h1>
+    <div id="code-display" class="error-code"></div>
+
+    <script>
+        // ページが読み込まれた時に実行
+        window.onload = function() {
+            // ローカルストレージから 'haragaya_pass' を取得
+            const encryptedData = localStorage.getItem('haragaya_pass');
+            const displayElement = document.getElementById('code-display');
+
+            if (encryptedData) {
+                // 値が存在する場合
+                displayElement.innerText = "エラーコード：" + encryptedData;
+            } else {
+                // 値が存在しない場合（ログイン前など）
+                displayElement.innerText = "エラーコード：NULL_DATA_000";
+            }
+        };
+    </script>
+
+</body>
+</html>
